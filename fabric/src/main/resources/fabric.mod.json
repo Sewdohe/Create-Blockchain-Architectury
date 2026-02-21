@@ -1,25 +1,22 @@
 {
   "schemaVersion": 1,
-  "id": "create_blockchain",
+  "id": "createblockchain",
   "version": "${version}",
   "name": "Create: Blockchain",
-  "description": "This is an example description! Tell everyone what your mod is about!",
+  "description": "Adds a Currency Miner block that integrates with Create and Create: Numismatics.",
   "authors": [
-    "Me!"
+    "divnectar"
   ],
-  "contact": {
-    "homepage": "https://fabricmc.net/",
-    "sources": "https://github.com/FabricMC/fabric-example-mod"
-  },
-  "license": "CC0-1.0",
-  "icon": "assets/create_blockchain/icon.png",
+  "contact": {},
+  "license": "All Rights Reserved",
+  "icon": "assets/createblockchain/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.divnectar.fabric.ExampleModFabric"
+      "com.divnectar.createblockchain.fabric.CreateBlockchainFabric"
     ],
     "client": [
-      "com.divnectar.fabric.client.ExampleModFabricClient"
+      "com.divnectar.createblockchain.fabric.client.CreateBlockchainFabricClient"
     ]
   },
   "mixins": [
@@ -30,9 +27,8 @@
     "minecraft": "~1.21.1",
     "java": ">=21",
     "architectury": ">=13.0.8",
-    "fabric-api": "*"
-  },
-  "suggests": {
-    "another-mod": "*"
+    "fabric-api": "*",
+    "create": "*",
+    "numismatics": "*"
   }
 }

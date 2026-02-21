@@ -2,12 +2,21 @@ architectury {
     common rootProject.enabled_platforms.split(',')
 }
 
+loom {
+    accessWidenerPath = file("src/main/resources/createblockchain.accesswidener")
+}
+
 dependencies {
-    // We depend on Fabric Loader here to use the Fabric @Environment annotations,
-    // which get remapped to the correct annotations on each platform.
+    // We depend on Fabric Loader here to use the Fabric @Environment annotations.
     // Do NOT use other classes from Fabric Loader.
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
-    // Architectury API. This is optional, and you can comment it out if you don't need it.
+    // Architectury API
     modImplementation "dev.architectury:architectury:$rootProject.architectury_api_version"
+
+    // Mod dependencies - using NeoForge builds for common compilation
+    // The Fabric submodule will override with Fabric-specific versions at runtime
+    modImplementation "maven.modrinth:create:$rootProject.create_version"
+    modImplementation "maven.modrinth:numismatics:$rootProject.numismatics_version"
+    modImplementation "maven.modrinth:geckolib:$rootProject.geckolib_version"
 }

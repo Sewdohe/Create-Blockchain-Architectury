@@ -1,36 +1,49 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-#issueTrackerURL = ""
-license = "Insert License Here"
+license = "All Rights Reserved"
 
 [[mods]]
-modId = "create_blockchain"
+modId = "createblockchain"
 version = "${version}"
 displayName = "Create: Blockchain"
-authors = "Me!"
+authors = "divnectar"
 description = '''
-This is an example description! Tell everyone what your mod is about!
+Adds a Currency Miner block that integrates with Create and Create: Numismatics.
+Consumes energy to generate coins, with global difficulty scaling.
 '''
-#logoFile = ""
 
-[[dependencies.create_blockchain]]
+[[dependencies.createblockchain]]
 modId = "neoforge"
 type = "required"
 versionRange = "[21.1,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.create_blockchain]]
+[[dependencies.createblockchain]]
 modId = "minecraft"
 type = "required"
 versionRange = "[1.21.1,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.create_blockchain]]
+[[dependencies.createblockchain]]
 modId = "architectury"
 type = "required"
 versionRange = "[13.0.8,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.createblockchain]]
+modId = "create"
+type = "required"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.createblockchain]]
+modId = "numismatics"
+type = "required"
+versionRange = "*"
 ordering = "AFTER"
 side = "BOTH"
 

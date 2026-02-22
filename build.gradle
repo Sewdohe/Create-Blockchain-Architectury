@@ -39,6 +39,14 @@ subprojects {
             name = "NeoForged"
             url = "https://maven.neoforged.net/releases"
         }
+        maven {
+            name = "CreateMod"
+            url = "https://maven.createmod.net"
+        }
+        maven {
+            name = "Jozufozu Snapshots"
+            url = "https://maven.ithundxr.dev/snapshots"
+        }
     }
 
     loom {

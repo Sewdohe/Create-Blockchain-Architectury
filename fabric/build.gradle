@@ -27,12 +27,13 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
     modImplementation "dev.architectury:architectury-fabric:$rootProject.architectury_api_version"
 
-    // Fabric-specific mod deps
-    // NOTE: Create on Fabric may use a different Modrinth version ID than NeoForge.
-    // Update these if you get dependency resolution errors.
-    modImplementation "maven.modrinth:create:$rootProject.create_version"
-    modImplementation "maven.modrinth:numismatics:$rootProject.numismatics_version"
-    modImplementation "maven.modrinth:geckolib:$rootProject.geckolib_version"
+    // NOTE: Create Fabric does not have a 1.21.1 release yet.
+    // Fabric-specific Create/Numismatics/GeckoLib deps are omitted until Create Fabric
+    // supports 1.21.1. The common module's NeoForge builds are used for compilation.
+    // Restore these when porting to a supported version:
+    //   modImplementation "maven.modrinth:create:$rootProject.create_fabric_version"
+    //   modImplementation "maven.modrinth:numismatics:$rootProject.numismatics_fabric_version"
+    //   modImplementation "maven.modrinth:geckolib:$rootProject.geckolib_fabric_version"
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')

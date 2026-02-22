@@ -15,5 +15,9 @@ public class NeoForgeModItems {
                     new BucketItem(NeoForgeModFluids.SOURCE_CRYOTHEUM_COOLANT.get(),
                             new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
 
+    public static final RegistrySupplier<Item> REMOTE_FINDER =
+            ModItems.ITEMS.register("remote_finder", () ->
+                    new RemoteFinderItem(new Item.Properties().stacksTo(1)));
+
     public static void init() { /* forces static field initialization */ }
 }

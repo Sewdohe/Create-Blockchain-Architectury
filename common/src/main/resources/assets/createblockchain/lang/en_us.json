@@ -3,9 +3,14 @@
 
   "block.createblockchain.currency_miner": "Currency Miner",
   "block.createblockchain.cryotheum_coolant_block": "Cryotheum Coolant",
+  "block.createblockchain.piggy_bank": "Piggy Bank",
+  "block.createblockchain.mining_core_geode": "Mining Core Geode",
 
   "item.createblockchain.mining_core": "Mining Core",
   "item.createblockchain.cryotheum_coolant_bucket": "Cryotheum Coolant Bucket",
+  "item.createblockchain.remote_finder": "Remote Miner Finder",
+
+  "fluid_type.createblockchain.cryotheum_coolant": "Cryotheum Coolant",
 
   "createblockchain.configuration.title": "Create: Blockchain Configs",
 

@@ -1,13 +1,14 @@
 package com.divnectar.createblockchain.neoforge.fluid;
 
 import com.divnectar.createblockchain.CreateBlockchain;
-import dev.architectury.registry.registries.DeferredRegister;
-import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.function.Consumer;
@@ -19,10 +20,11 @@ public class NeoForgeModFluidTypes {
     public static final ResourceLocation COOLANT_FLOWING_RL =
             ResourceLocation.fromNamespaceAndPath(CreateBlockchain.MODID, "block/cryotheum_coolant_flow");
 
+    // NeoForge-specific registry: must use NeoForge's own DeferredRegister, not Architectury's
     public static final DeferredRegister<FluidType> FLUID_TYPES =
-            DeferredRegister.create(CreateBlockchain.MODID, NeoForgeRegistries.Keys.FLUID_TYPES);
+            DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, CreateBlockchain.MODID);
 
-    public static final RegistrySupplier<FluidType> CRYOTHEUM_COOLANT_TYPE =
+    public static final DeferredHolder<FluidType, FluidType> CRYOTHEUM_COOLANT_TYPE =
             FLUID_TYPES.register("cryotheum_coolant", () ->
                     new FluidType(FluidType.Properties.create()
                             .lightLevel(2)
@@ -43,7 +45,7 @@ public class NeoForgeModFluidTypes {
 
     public static void init() { /* forces static field initialization */ }
 
-    public static void register() {
-        FLUID_TYPES.register();
+    public static void register(IEventBus modEventBus) {
+        FLUID_TYPES.register(modEventBus);
     }
 }

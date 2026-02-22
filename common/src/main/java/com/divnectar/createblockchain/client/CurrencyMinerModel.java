@@ -9,12 +9,12 @@ public class CurrencyMinerModel extends GeoModel<CurrencyMinerBlockEntity> {
 
     @Override
     public ResourceLocation getModelResource(CurrencyMinerBlockEntity animatable) {
-        return ResourceLocation.fromNamespaceAndPath(CreateBlockchain.MODID, "geo/currency_miner.geo.json");
+        return ResourceLocation.fromNamespaceAndPath(CreateBlockchain.MODID, "geo/miner.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(CurrencyMinerBlockEntity animatable) {
-        return ResourceLocation.fromNamespaceAndPath(CreateBlockchain.MODID, "textures/block/currency_miner.png");
+        return ResourceLocation.fromNamespaceAndPath(CreateBlockchain.MODID, "textures/block/miner_texture.png");
     }
 
     @Override

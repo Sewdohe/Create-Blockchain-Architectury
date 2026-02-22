@@ -16,12 +16,16 @@ public class ModCreativeModeTabs {
 
     public static final RegistrySupplier<CreativeModeTab> BLOCKCHAIN_TAB =
             CREATIVE_MODE_TABS.register("createblockchain_tab", () ->
-                    CreativeModeTab.builder()
+                    CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                             .icon(() -> new ItemStack(ModBlocks.CURRENCY_MINER.get().asItem()))
                             .title(Component.translatable("creativetab.createblockchain_tab"))
                             .displayItems((params, output) -> {
                                 output.accept(ModBlocks.CURRENCY_MINER.get());
                                 output.accept(ModItems.MINING_CORE.get());
+                                output.accept(ModBlocks.PIGGY_BANK_ITEM.get());
+                                output.accept(ModBlocks.MINING_CORE_GEODE_ITEM.get());
+                                // NeoForge-only items (REMOTE_FINDER, CRYOTHEUM_COOLANT_BUCKET)
+                                // are injected via BuildCreativeModeTabContentsEvent in the NeoForge module
                             })
                             .build());
 

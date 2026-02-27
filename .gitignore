@@ -1,0 +1,41 @@
+# Gradle
+.gradle/
+build/
+*/build/
+*/.gradle/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# Minecraft dev client run directories
+*/run/
+
+# Generated assets (from runData)
+common/src/generated/
+neoforge/src/generated/
+fabric/src/generated/
+
+# Compiled output
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
